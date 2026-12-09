@@ -10,7 +10,7 @@ suite('plugin entry point', () => {
   });
 
   test('exports every rule', () => {
-    assert.that(Object.keys(plugin.rules)).isEqualTo(['prefer-is-empty']);
+    assert.that(Object.keys(plugin.rules)).isEqualTo(['prefer-is-empty', 'prefer-includes-assertion']);
   });
 
   test('recommended config registers the plugin', () => {

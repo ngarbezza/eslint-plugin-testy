@@ -5,6 +5,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Added
+
+- Regla `testy/prefer-includes-assertion`: convierte `assert.that(x.includes(y)).isTrue()` en `assert.that(x).includes(y)` y `assert.that(x.includes(y)).isFalse()` en `assert.that(x).doesNotInclude(y)`, con autofix. Queda incluida en `configs.recommended`.
+
 ## [0.1.0]
 
 ### Added
