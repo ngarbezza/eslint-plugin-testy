@@ -1,45 +1,45 @@
 # testy/prefer-includes-assertion
 
-Prefiere `includes(x)` y `doesNotInclude(x)` sobre verificar el resultado booleano de `lista.includes(x)` con `isTrue()` / `isFalse()`.
+Prefer `includes(x)` and `doesNotInclude(x)` over checking the boolean result of `list.includes(x)` with `isTrue()` / `isFalse()`.
 
-🔧 Esta regla es arreglable automáticamente con `eslint --fix`.
+🔧 This rule is automatically fixable with `eslint --fix`.
 
-## Motivación
+## Rationale
 
-`includes` y `doesNotInclude` expresan la intención directamente, y el mensaje de falla de Testy muestra la colección y el elemento buscado. Con `isTrue()` / `isFalse()` el mensaje solo dice que se esperaba `true` o `false`, sin contexto.
+`includes` and `doesNotInclude` state the intent directly, and Testy's failure message shows the collection and the searched item. With `isTrue()` / `isFalse()` the message only says that `true` or `false` was expected, with no context.
 
-## Ejemplos
+## Examples
 
-Código **incorrecto**:
-
-```js
-assert.that(resultados.includes(elemento)).isTrue();
-assert.that(resultados.includes(elemento)).isFalse();
-assert.that(nombre.includes('ab')).isTrue();
-```
-
-Código **correcto**:
+**Incorrect** code:
 
 ```js
-assert.that(resultados).includes(elemento);
-assert.that(resultados).doesNotInclude(elemento);
-assert.that(nombre).includes('ab');
-
-// No se reporta: no es solo el resultado de includes
-assert.that(!resultados.includes(elemento)).isTrue();
-assert.that(resultados.includes(elemento) && otraCondicion).isTrue();
-
-// No se reporta: el segundo argumento de Array#includes es `fromIndex`, no es equivalente
-assert.that(resultados.includes(elemento, 2)).isTrue();
+assert.that(results.includes(item)).isTrue();
+assert.that(results.includes(item)).isFalse();
+assert.that(name.includes('ab')).isTrue();
 ```
 
-## Notas
+**Correct** code:
 
-- Solo se reconoce la forma `assert.that(<coleccion>.includes(<elemento>)).isTrue()` / `.isFalse()`, con exactamente un argumento en `includes`.
-- No se reporta `lista?.includes(x)`: con optional chaining el resultado puede ser `undefined`, por lo que no es equivalente a `includes(x)` / `doesNotInclude(x)` sobre `lista`.
-- Los comentarios dentro de los paréntesis de `includes(...)` se conservan al aplicar el arreglo. Si hay comentarios en otro lugar de la llamada (por ejemplo entre la colección y `.includes`, o dentro de `isTrue(...)`), la regla reporta pero no aplica el arreglo automático, para no perderlos.
-- Las aserciones `includes` y `doesNotInclude` de Testy funcionan con arrays, strings, `Set` y `Map`, igual que `Array#includes` y `String#includes`.
+```js
+assert.that(results).includes(item);
+assert.that(results).doesNotInclude(item);
+assert.that(name).includes('ab');
 
-## Cuándo no usarla
+// Not reported: it is not just the result of includes
+assert.that(!results.includes(item)).isTrue();
+assert.that(results.includes(item) && otherCondition).isTrue();
 
-Si preferís la forma explícita con el booleano, por ejemplo porque querés combinarla con otras condiciones en la misma aserción.
+// Not reported: the second argument of Array#includes is `fromIndex`, so it is not equivalent
+assert.that(results.includes(item, 2)).isTrue();
+```
+
+## Notes
+
+- Only the form `assert.that(<collection>.includes(<item>)).isTrue()` / `.isFalse()` is recognized, with exactly one argument in `includes`.
+- `list?.includes(x)` is not reported: with optional chaining the result can be `undefined`, so it is not equivalent to `includes(x)` / `doesNotInclude(x)` on `list`.
+- Comments inside the parentheses of `includes(...)` are preserved when the fix is applied. If there are comments elsewhere in the call (for example between the collection and `.includes`, or inside `isTrue(...)`), the rule reports but does not apply the autofix, so they are not lost.
+- Testy's `includes` and `doesNotInclude` assertions work with arrays, strings, `Set` and `Map`, just like `Array#includes` and `String#includes`.
+
+## When not to use it
+
+If you prefer the explicit boolean form, for example because you want to combine it with other conditions in the same assertion.
