@@ -1,6 +1,6 @@
 {
   "name": "@ngarbezza/eslint-plugin-testy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ESLint plugin with rules for tests written with Testy (@pmoo/testy)",
   "keywords": [
     "eslint",
