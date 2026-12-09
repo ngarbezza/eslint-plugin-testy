@@ -1,57 +1,57 @@
 # testy/prefer-is-empty
 
-Prefiere `isEmpty()` y `isNotEmpty()` sobre comparar contra un valor vacío (array, string, `Set` o `Map`) con `isEqualTo` / `isNotEqualTo`.
+Prefer `isEmpty()` and `isNotEmpty()` over comparing against an empty value (array, string, `Set` or `Map`) with `isEqualTo` / `isNotEqualTo`.
 
-🔧 Esta regla es arreglable automáticamente con `eslint --fix`.
+🔧 This rule is automatically fixable with `eslint --fix`.
 
-## Motivación
+## Rationale
 
-`isEmpty()` expresa la intención directamente, y el mensaje de falla de Testy es más claro que el de una comparación de igualdad contra un valor vacío.
+`isEmpty()` states the intent directly, and Testy's failure message is clearer than the one produced by an equality comparison against an empty value.
 
-## Valores reconocidos
+## Recognized values
 
-| Valor vacío                         | Ejemplo                                 |
+| Empty value                         | Example                                 |
 | ----------------------------------- | --------------------------------------- |
 | Array                               | `[]`                                    |
-| String                              | `''`, `""` y ``` `` ``` (sin interpolaciones) |
+| String                              | `''`, `""` and ``` `` ``` (no interpolations) |
 | `Set`                               | `new Set()`                             |
 | `Map`                               | `new Map()`                             |
 
-## Ejemplos
+## Examples
 
-Código **incorrecto**:
+**Incorrect** code:
 
 ```js
-assert.that(resultados).isEqualTo([]);
-assert.that(resultados).isNotEqualTo([]);
-assert.that(nombre).isEqualTo('');
+assert.that(results).isEqualTo([]);
+assert.that(results).isNotEqualTo([]);
+assert.that(name).isEqualTo('');
 assert.that(ids).isEqualTo(new Set());
-assert.that(indice).isNotEqualTo(new Map());
+assert.that(index).isNotEqualTo(new Map());
 ```
 
-Código **correcto**:
+**Correct** code:
 
 ```js
-assert.that(resultados).isEmpty();
-assert.that(resultados).isNotEmpty();
-assert.that(nombre).isEmpty();
+assert.that(results).isEmpty();
+assert.that(results).isNotEmpty();
+assert.that(name).isEmpty();
 assert.that(ids).isEmpty();
-assert.that(indice).isNotEmpty();
+assert.that(index).isNotEmpty();
 
-// No se reporta: la colección tiene contenido
+// Not reported: the collection has content
 assert.that(ids).isEqualTo(new Set([1, 2]));
 
-// No se reporta: hay un criterio de igualdad propio, no es equivalente a isEmpty()
-assert.that(resultados).isEqualTo([], miCriterio);
+// Not reported: there is a custom equality criteria, so it is not equivalent to isEmpty()
+assert.that(results).isEqualTo([], myCriteria);
 ```
 
-## Notas
+## Notes
 
-- Solo se reconoce la forma `assert.that(...)`.
-- Si hay comentarios entre el nombre del método y el cierre de la llamada, la regla reporta pero no aplica el arreglo automático, para no perder el comentario.
-- `isEmpty()` acepta arrays, strings, `Set` y `Map` indistintamente, mientras que `isEqualTo([])` solo pasa con arrays vacíos (y análogamente para el resto). Si el valor evaluado no es del mismo tipo que el vacío con el que se compara, el test ya fallaba antes; revisá el cambio antes de aplicarlo.
-- Solo se reconocen `new Set()` y `new Map()` sin argumentos (con o sin paréntesis). `new Set([])` o `new Map(entries)` no se reportan.
+- Only the `assert.that(...)` form is recognized.
+- If there are comments between the method name and the end of the call, the rule reports but does not apply the autofix, so the comment is not lost.
+- `isEmpty()` accepts arrays, strings, `Set` and `Map` interchangeably, while `isEqualTo([])` only passes for empty arrays (and likewise for the others). If the evaluated value is not of the same type as the empty value it is compared against, the test was already failing before; review the change before applying it.
+- Only `new Set()` and `new Map()` without arguments are recognized (with or without parentheses). `new Set([])` and `new Map(entries)` are not reported.
 
-## Cuándo no usarla
+## When not to use it
 
-Si preferís la forma explícita `isEqualTo([])` (o `isEqualTo('')`, etc.) por consistencia con otras comparaciones de tu suite.
+If you prefer the explicit form `isEqualTo([])` (or `isEqualTo('')`, etc.) for consistency with other comparisons in your suite.

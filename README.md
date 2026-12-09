@@ -1,24 +1,24 @@
 # @ngarbezza/eslint-plugin-testy
 
-Reglas de ESLint para tests escritos con [Testy](https://github.com/ngarbezza/testy) (`@pmoo/testy`).
+ESLint rules for tests written with [Testy](https://github.com/ngarbezza/testy) (`@pmoo/testy`).
 
-## Instalación
+## Installation
 
 ```bash
 npm install --save-dev eslint @ngarbezza/eslint-plugin-testy
 ```
 
-Requiere ESLint 9 o superior (flat config) y Node.js `^22.13.0 || >=24`.
+Requires ESLint 9 or later (flat config) and Node.js `^22.13.0 || >=24`.
 
-## Uso
+## Usage
 
-En tu `eslint.config.js`:
+In your `eslint.config.js`:
 
 ```js
 import testy from '@ngarbezza/eslint-plugin-testy';
 
 export default [
-  // Configuración recomendada, para aplicar a tus archivos de test
+  // Recommended configuration, to apply to your test files
   {
     files: ['tests/**/*.js'],
     ...testy.configs.recommended,
@@ -26,7 +26,7 @@ export default [
 ];
 ```
 
-O activando las reglas de a una:
+Or enabling the rules one by one:
 
 ```js
 import testy from '@ngarbezza/eslint-plugin-testy';
@@ -43,49 +43,49 @@ export default [
 ];
 ```
 
-## Reglas
+## Rules
 
-🔧 = arreglable automáticamente con `eslint --fix`.
-✅ = incluida en `configs.recommended`.
+🔧 = automatically fixable with `eslint --fix`.
+✅ = included in `configs.recommended`.
 
-| Regla                                              | Descripción                                                          | ✅ | 🔧 |
+| Rule                                               | Description                                                          | ✅ | 🔧 |
 | -------------------------------------------------- | -------------------------------------------------------------------- | -- | -- |
-| [prefer-is-empty](docs/rules/prefer-is-empty.md)   | Prefiere `isEmpty()` / `isNotEmpty()` sobre `isEqualTo([])`, `''`, `new Set()` o `new Map()` | ✅ | 🔧 |
-| [prefer-includes-assertion](docs/rules/prefer-includes-assertion.md) | Prefiere `includes(x)` / `doesNotInclude(x)` sobre `assert.that(lista.includes(x)).isTrue()` / `.isFalse()` | ✅ | 🔧 |
+| [prefer-is-empty](docs/rules/prefer-is-empty.md)   | Prefer `isEmpty()` / `isNotEmpty()` over `isEqualTo([])`, `''`, `new Set()` or `new Map()` | ✅ | 🔧 |
+| [prefer-includes-assertion](docs/rules/prefer-includes-assertion.md) | Prefer `includes(x)` / `doesNotInclude(x)` over `assert.that(list.includes(x)).isTrue()` / `.isFalse()` | ✅ | 🔧 |
 
-## Desarrollo
+## Development
 
 ```bash
 npm install
-npm test        # tests con Testy (usa ESLint Linter para probar la regla)
+npm test        # tests with Testy (uses ESLint's Linter to exercise each rule)
 npm run lint
 ```
 
-### Agregar una regla
+### Adding a rule
 
-1. Crear `lib/rules/<nombre>.js` y su test en `tests/rules/<nombre>_test.js` (ver `tests/support/rule_harness.js`).
-2. Registrarla en `lib/index.js` (y en `configs.recommended` si corresponde).
-3. Documentarla en `docs/rules/<nombre>.md` y agregarla a la tabla de arriba.
-4. Anotarla en el `CHANGELOG.md`.
+1. Create `lib/rules/<name>.js` and its test in `tests/rules/<name>_test.js` (see `tests/support/rule_harness.js`).
+2. Register it in `lib/index.js` (and in `configs.recommended` if it applies).
+3. Document it in `docs/rules/<name>.md` and add it to the table above.
+4. Add an entry to `CHANGELOG.md`.
 
-### Publicar
+### Publishing
 
 ```bash
-npm version <patch|minor|major>   # actualiza package.json y crea el tag
+npm version <patch|minor|major>   # updates package.json and creates the tag
 git push --follow-tags
 ```
 
-Al crear un release en GitHub, el workflow `publish.yml` deja el paquete en *staging* en npm con
-provenance (`npm stage publish`, requiere el secret `NPM_TOKEN`). La versión no queda pública hasta
-que un maintainer la aprueba con 2FA:
+When a release is created on GitHub, the `publish.yml` workflow leaves the package *staged* on npm
+with provenance (`npm stage publish`, requires the `NPM_TOKEN` secret). The version does not become
+public until a maintainer approves it with 2FA:
 
 ```bash
 npm stage list @ngarbezza/eslint-plugin-testy
 npm stage approve <stage-id>
 ```
 
-También se puede publicar a mano con `npm publish`; `prepublishOnly` corre lint y tests antes.
+You can also publish manually with `npm publish`; `prepublishOnly` runs lint and tests first.
 
-## Licencia
+## License
 
 MIT

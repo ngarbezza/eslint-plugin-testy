@@ -10,35 +10,35 @@ const messageIds = code => lint(code).map(message => message.messageId);
 suite('prefer-includes-assertion rule', () => {
   const validCodes = [
     // already using the dedicated assertions
-    'assert.that(lista).includes(item)',
-    'assert.that(lista).doesNotInclude(item)',
+    'assert.that(list).includes(item)',
+    'assert.that(list).doesNotInclude(item)',
     // other assertions over the result of includes are not covered
-    'assert.that(lista.includes(item)).isEqualTo(true)',
-    'assert.that(lista.includes(item)).isEqualTo(false)',
-    'assert.that(lista.includes(item)).isNull()',
+    'assert.that(list.includes(item)).isEqualTo(true)',
+    'assert.that(list.includes(item)).isEqualTo(false)',
+    'assert.that(list.includes(item)).isNull()',
     // not a plain `includes(item)` call
-    'assert.that(lista.includes()).isTrue()',
-    'assert.that(lista.includes(item, 2)).isTrue()',
-    'assert.that(lista.includes(...items)).isTrue()',
-    'assert.that(lista?.includes(item)).isTrue()',
-    'assert.that(lista[includes](item)).isTrue()',
-    'assert.that(lista[\'includes\'](item)).isTrue()',
+    'assert.that(list.includes()).isTrue()',
+    'assert.that(list.includes(item, 2)).isTrue()',
+    'assert.that(list.includes(...items)).isTrue()',
+    'assert.that(list?.includes(item)).isTrue()',
+    'assert.that(list[includes](item)).isTrue()',
+    'assert.that(list[\'includes\'](item)).isTrue()',
     'assert.that(includes(item)).isTrue()',
-    'assert.that(lista.indexOf(item)).isTrue()',
-    'assert.that(lista.has(item)).isTrue()',
+    'assert.that(list.indexOf(item)).isTrue()',
+    'assert.that(list.has(item)).isTrue()',
     // the boolean is not just the result of includes
-    'assert.that(!lista.includes(item)).isTrue()',
-    'assert.that(lista.includes(item) && other).isTrue()',
-    'assert.that(lista.includes(item) || other).isFalse()',
-    'assert.that(lista.includes(item), other).isTrue()',
+    'assert.that(!list.includes(item)).isTrue()',
+    'assert.that(list.includes(item) && other).isTrue()',
+    'assert.that(list.includes(item) || other).isFalse()',
+    'assert.that(list.includes(item), other).isTrue()',
     'assert.that().isTrue()',
-    'assert.that(lista.includes(item)).isTrue(otro)',
+    'assert.that(list.includes(item)).isTrue(another)',
     // not a testy assertion
-    'expect(lista.includes(item)).isTrue()',
-    'other.that(lista.includes(item)).isTrue()',
-    'assert.thing(lista.includes(item)).isTrue()',
-    'lista.includes(item)',
-    'lista.includes(item).isTrue()',
+    'expect(list.includes(item)).isTrue()',
+    'other.that(list.includes(item)).isTrue()',
+    'assert.thing(list.includes(item)).isTrue()',
+    'list.includes(item)',
+    'list.includes(item).isTrue()',
     'isTrue()',
   ];
 
@@ -49,10 +49,10 @@ suite('prefer-includes-assertion rule', () => {
   });
 
   const subjects = [
-    { description: 'array', subject: 'lista' },
-    { description: 'string literal', subject: '\'hola\'' },
-    { description: 'member access', subject: 'objeto.lista' },
-    { description: 'method call', subject: 'lista.filter(x => x > 2)' },
+    { description: 'array', subject: 'list' },
+    { description: 'string literal', subject: '\'hello\'' },
+    { description: 'member access', subject: 'object.list' },
+    { description: 'method call', subject: 'list.filter(x => x > 2)' },
     { description: 'Set constructed inline', subject: 'new Set(items)' },
   ];
 
@@ -87,13 +87,13 @@ suite('prefer-includes-assertion rule', () => {
   });
 
   test('reports the argument of includes as it was written', () => {
-    const [message] = lint('assert.that(lista.includes(otro.valor + 1)).isTrue()');
+    const [message] = lint('assert.that(list.includes(another.value + 1)).isTrue()');
 
-    assert.that(message.message).isEqualTo('Use `includes(otro.valor + 1)` instead of `includes(otro.valor + 1)` with `isTrue()`.');
+    assert.that(message.message).isEqualTo('Use `includes(another.value + 1)` instead of `includes(another.value + 1)` with `isTrue()`.');
   });
 
   test('reports the method name, not the whole statement', () => {
-    const [message] = lint('assert.that(lista.includes(item))\n  .isFalse();');
+    const [message] = lint('assert.that(list.includes(item))\n  .isFalse();');
 
     assert.that(message.line).isEqualTo(2);
     assert.that(message.column).isEqualTo(4);
@@ -101,38 +101,38 @@ suite('prefer-includes-assertion rule', () => {
 
   test('keeps a complex argument untouched when fixing', () => {
     assert
-      .that(fix('assert.that(lista.includes(otro.buscar(x => x > 2))).isTrue()'))
-      .isEqualTo('assert.that(lista).includes(otro.buscar(x => x > 2))');
+      .that(fix('assert.that(list.includes(another.find(x => x > 2))).isTrue()'))
+      .isEqualTo('assert.that(list).includes(another.find(x => x > 2))');
   });
 
   test('keeps the parentheses needed by the subject when fixing', () => {
     assert
-      .that(fix('assert.that((una || otra).includes(item)).isTrue()'))
-      .isEqualTo('assert.that(una || otra).includes(item)');
+      .that(fix('assert.that((first || second).includes(item)).isTrue()'))
+      .isEqualTo('assert.that(first || second).includes(item)');
   });
 
   test('keeps the parentheses of a sequence argument when fixing', () => {
     assert
-      .that(fix('assert.that(lista.includes((uno, dos))).isTrue()'))
-      .isEqualTo('assert.that(lista).includes((uno, dos))');
+      .that(fix('assert.that(list.includes((one, two))).isTrue()'))
+      .isEqualTo('assert.that(list).includes((one, two))');
   });
 
   test('fixes a chain split in several lines', () => {
     assert
-      .that(fix('assert.that(lista.includes(item))\n  .isFalse();'))
-      .isEqualTo('assert.that(lista)\n  .doesNotInclude(item);');
+      .that(fix('assert.that(list.includes(item))\n  .isFalse();'))
+      .isEqualTo('assert.that(list)\n  .doesNotInclude(item);');
   });
 
   test('fixes a call with a trailing comma', () => {
     assert
-      .that(fix('assert.that(lista.includes(item,)).isTrue();'))
-      .isEqualTo('assert.that(lista).includes(item,);');
+      .that(fix('assert.that(list.includes(item,)).isTrue();'))
+      .isEqualTo('assert.that(list).includes(item,);');
   });
 
   test('keeps a comment placed around the argument of includes', () => {
     assert
-      .that(fix('assert.that(lista.includes(/* buscado */ item)).isTrue();'))
-      .isEqualTo('assert.that(lista).includes(/* buscado */ item);');
+      .that(fix('assert.that(list.includes(/* wanted */ item)).isTrue();'))
+      .isEqualTo('assert.that(list).includes(/* wanted */ item);');
   });
 
   test('reports and fixes several assertions in the same file', () => {
@@ -143,14 +143,14 @@ suite('prefer-includes-assertion rule', () => {
   });
 
   test('reports but does not fix when the fix would drop a comment after the method name', () => {
-    const code = 'assert.that(lista.includes(item)).isTrue(/* esperado */);';
+    const code = 'assert.that(list.includes(item)).isTrue(/* expected */);';
 
     assert.that(messageIds(code)).isEqualTo(['preferIncludesAssertion']);
     assert.that(fix(code)).isEqualTo(code);
   });
 
   test('reports but does not fix when the fix would drop a comment next to the includes call', () => {
-    const code = 'assert.that(lista /* coleccion */ .includes(item)).isTrue();';
+    const code = 'assert.that(list /* collection */ .includes(item)).isTrue();';
 
     assert.that(messageIds(code)).isEqualTo(['preferIncludesAssertion']);
     assert.that(fix(code)).isEqualTo(code);
