@@ -37,6 +37,7 @@ export default [
     plugins: { testy },
     rules: {
       'testy/prefer-is-empty': 'error',
+      'testy/prefer-includes-assertion': 'error',
     },
   },
 ];
@@ -50,6 +51,7 @@ export default [
 | Regla                                              | Descripción                                                          | ✅ | 🔧 |
 | -------------------------------------------------- | -------------------------------------------------------------------- | -- | -- |
 | [prefer-is-empty](docs/rules/prefer-is-empty.md)   | Prefiere `isEmpty()` / `isNotEmpty()` sobre `isEqualTo([])`, `''`, `new Set()` o `new Map()` | ✅ | 🔧 |
+| [prefer-includes-assertion](docs/rules/prefer-includes-assertion.md) | Prefiere `includes(x)` / `doesNotInclude(x)` sobre `assert.that(lista.includes(x)).isTrue()` / `.isFalse()` | ✅ | 🔧 |
 
 ## Desarrollo
 
